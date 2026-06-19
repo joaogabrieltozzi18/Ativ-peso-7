@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Farmácia Vida & Saúde</title>
+</head>
+<body>
+ 
+<h1>Farmácia Vida & Saúde</h1>
+ 
+<form action="/calcular" method="POST">
+ 
+    <label>Nome Completo</label><br>
+    <input type="text" name="nome"><br><br>
+ 
+    <label>CPF</label><br>
+    <input type="text" name="cpf"><br><br>
+ 
+    <label>Valor da Compra</label><br>
+    <input type="number" name="valor" step="0.01"><br><br>
+ 
+    <button type="submit">Calcular</button>
+ 
+</form>
+ 
+<% if (erro) { %>
+    <h3><%= erro %></h3>
+<% } %>
+ 
+<% if (resultado) { %>
+ 
+    <h2>Resultado</h2>
+ 
+    <p>Nome: <%= resultado.nome %></p>
+ 
+    <p>CPF: <%= resultado.cpf %></p>
+ 
+    <p>
+        Valor da Compra:
+        R$ <%= resultado.valorCompra.toFixed().replace(".", ",") %>
+    </p>
+ 
+    <p>
+        Desconto Aplicado:
+        <%= resultado.percentual %>%
+    </p>
+ 
+    <p>
+        Valor do Desconto:
+        R$ <%= resultado.valorDesconto.toFixed().replace(".", ",") %>
+    </p>
+ 
+    <p>
+        Valor Final:
+        R$ <%= resultado.valorFinal.toFixed().replace(".", ",") %>
+    </p>
+ 
+<% } %>
+ 
+</body>
+</html>
+ 
